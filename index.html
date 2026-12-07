@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Teoría y práctica del entrenamiento</title>
+<meta name="description" content="Resumen de Teoría y práctica del entrenamiento: carga, periodización, fuerza, resistencia, velocidad y flexibilidad.">
+<meta name="theme-color" content="#08080a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%239e0508'/%3E%3Cpath d='M5 13h3V9h4v6h8V9h4v4h3v6h-3v4h-4v-6h-8v6H8v-4H5z' fill='white'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,600;1,400&family=Barlow+Condensed:ital,wght@0,600;0,800;1,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08080a; --surface:#111114; --surface-2:#19191d; --line:#27272d; --text:#e8e8ea; --muted:#a0a0a8;
+  --brand:#9e0508; --red:#d40d14; --red-hi:#ff4a50;
+  --display:"Barlow Condensed",Bahnschrift,"Arial Narrow",sans-serif;
+  --body:Barlow,"Segoe UI",system-ui,sans-serif;
+  --bar:64px; --pad:clamp(14px,4vw,40px); --radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 12px);color-scheme:dark;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.65 var(--body);overflow-wrap:break-word}
+body.locked{overflow:hidden}
+a{color:inherit;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--red-hi);outline-offset:3px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:8px;top:8px;z-index:50;background:#fff;color:#000;padding:8px 12px}
+
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;height:calc(var(--bar) + env(safe-area-inset-top));padding:env(safe-area-inset-top) max(var(--pad),env(safe-area-inset-right)) 0 max(var(--pad),env(safe-area-inset-left));background:rgb(8 8 10 / .86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{flex:none;display:grid;place-items:center;height:40px;padding:0 12px;border-radius:10px;background:var(--brand)}
+.search{flex:1;max-width:420px;min-width:0;margin-left:auto;position:relative}
+.search input{width:100%;height:42px;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;color:var(--text);font:inherit;font-size:1rem;padding:0 18px;appearance:none;-webkit-appearance:none}
+.search input:focus{border-color:var(--red-hi)}
+.search output{position:absolute;right:42px;top:50%;translate:0 -50%;font-size:.8rem;color:var(--muted);white-space:nowrap;pointer-events:none}
+.menu{display:none;flex:none;width:42px;height:42px;border:0;border-radius:12px;background:var(--surface-2);place-content:center;gap:5px}
+.menu i{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .2s,opacity .2s}
+.menu[aria-expanded="true"] i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.menu[aria-expanded="true"] i:nth-child(2){opacity:0}
+.menu[aria-expanded="true"] i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;width:0;background:var(--red-hi)}
+
+.hero{max-width:1240px;margin:0 auto;padding:16px var(--pad) 0}
+.banner{position:relative;overflow:hidden;border-radius:24px;background:radial-gradient(120% 140% at 85% 0%,#d9141b 0%,var(--brand) 45%,#3d0204 100%);padding:clamp(32px,6vw,72px) clamp(22px,5vw,64px);}
+.banner::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(100deg,rgb(255 255 255 / .07) 0 2px,transparent 2px 22px);-webkit-mask-image:linear-gradient(90deg,transparent 40%,#000);mask-image:linear-gradient(90deg,transparent 40%,#000);pointer-events:none}
+.banner>*{position:relative;z-index:1}
+h1{margin:0;font:italic 800 clamp(2.5rem,6vw,4.6rem)/.95 var(--display);text-transform:uppercase;text-wrap:balance;color:#fff}
+.banner p{margin:16px 0 24px;color:#ffdfe0;font-size:1.1rem;line-height:1.5}
+.cta{display:inline-block;background:#fff;color:var(--brand);text-decoration:none;font:800 1.15rem/1 var(--display);text-transform:uppercase;padding:15px 28px;border-radius:999px}
+.cards{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px}
+.cards a{display:flex;flex-direction:column;height:100%;padding:16px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:transform .15s,border-color .15s}
+.cards a:hover{transform:translateY(-3px);border-color:var(--red)}
+.cards b{font:italic 800 2.4rem/1 var(--display);color:var(--red-hi);margin-bottom:12px}
+.cards small{color:var(--muted);font-size:.8rem}
+.cards span{font:600 1.2rem/1.15 var(--display);text-transform:uppercase}
+
+.layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;max-width:1240px;margin:0 auto;padding:24px var(--pad) 0}
+nav{position:sticky;top:calc(var(--bar) + 16px);align-self:start;max-height:calc(100dvh - var(--bar) - 32px);overflow:auto;overscroll-behavior:contain}
+nav ol{list-style:none;margin:0;padding:0}
+nav a{display:flex;align-items:center;gap:12px;min-height:48px;padding:7px 10px;border-radius:12px;text-decoration:none;color:var(--muted);font:600 1.05rem/1.15 var(--display);text-transform:uppercase}
+nav b{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:9px;background:var(--surface-2);font:800 1rem var(--display)}
+nav small{display:block;font:400 .72rem var(--body);text-transform:none;opacity:.8}
+nav a:hover{color:#fff;background:var(--surface)}
+nav a[aria-current]{color:#fff;background:var(--surface-2)}
+nav a[aria-current] b{background:var(--red)}
+
+main{min-width:0;padding-bottom:48px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,44px);margin-bottom:20px}
+section>header{margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.label{display:inline-block;margin:0 0 10px;background:var(--red);color:#fff;font:800 .95rem/1 var(--display);text-transform:uppercase;letter-spacing:.03em;padding:6px 14px;border-radius:999px}
+h2{margin:0;font:italic 800 clamp(2rem,5vw,3.2rem)/1 var(--display);text-transform:uppercase;text-wrap:balance}
+h3{margin:36px 0 12px;font:800 clamp(1.4rem,3.5vw,1.65rem)/1.15 var(--display);text-transform:uppercase;display:flex;gap:12px}
+h3::before{content:"";flex:none;width:6px;height:1.1em;border-radius:3px;background:var(--red);transform:skewX(-14deg)}
+h4{margin:24px 0 8px;font:600 1.3rem/1.2 var(--display);color:var(--red-hi)}
+section>header+h3{margin-top:0}
+p,main ul,main ol{max-width:72ch}
+p{margin:0 0 12px}
+main ul,main ol{margin:0 0 14px;padding-left:1.35em}
+li{margin:4px 0}
+main li>ul,main li>ol{margin:4px 0 6px}
+main li::marker{color:var(--red-hi)}
+main li li::marker{color:var(--muted)}
+strong{color:#fff}
+mark{background:var(--red);color:#fff;padding:0 4px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+
+figure{margin:22px 0}
+.zoom{display:block;width:fit-content;max-width:100%;padding:8px;background:#fff;border:0;border-radius:var(--radius);cursor:zoom-in}
+.zoom img{display:block;width:auto;height:auto;max-width:100%;max-height:520px;border-radius:9px}
+
+.combo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:0 0 14px}
+main .combo ul{margin:0;border-right:3px solid var(--red);padding-right:20px}
+.combo span{color:var(--red-hi);font-size:1.6rem}
+.combo b{font:800 1.5rem var(--display);text-transform:uppercase}
+
+.top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:15;width:50px;height:50px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:1.4rem;box-shadow:0 8px 24px rgb(0 0 0 / .5);display:grid;place-items:center;text-decoration:none}
+
+dialog{padding:0;border:0;background:#fff;border-radius:var(--radius);width:min(1100px,96vw);max-width:96vw;max-height:90dvh;overflow:hidden}
+dialog::backdrop{background:rgb(0 0 0 / .92)}
+.pane{overflow:auto;max-height:90dvh;padding:56px 8px 8px;-webkit-overflow-scrolling:touch}
+.pane img{display:block;width:100%;height:auto;cursor:zoom-in}
+.pane.big img{width:max(200%,800px);max-width:none;cursor:zoom-out}
+.tools{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;gap:8px}
+.tools button{height:40px;padding:0 16px;border:0;border-radius:999px;background:#111;color:#fff;font-weight:600}
+
+footer{margin-top:24px;border-top:1px solid var(--line);padding:40px var(--pad) calc(88px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:16px;color:var(--muted);text-align:center}
+::highlight(busqueda){background:#ffd400;color:#000}
+
+@media (max-width:900px){
+  .layout{display:block;padding-top:20px}
+  .menu{display:grid}
+  nav{display:none;position:fixed;top:calc(var(--bar) + env(safe-area-inset-top));left:0;right:0;bottom:0;z-index:19;max-height:none;background:var(--bg);padding:12px var(--pad) calc(24px + env(safe-area-inset-bottom))}
+  nav.open{display:block}
+  nav a{min-height:56px;font-size:1.2rem}
+}
+@media (max-width:640px){
+  :root{--pad:12px}
+  body{font-size:1rem}
+  .hero{padding-top:12px}
+  .banner{text-align:center;padding:32px 20px;border-radius:20px}
+  h1{font-size:clamp(1.8rem,10vw,3rem)}
+  .banner p{font-size:1rem}
+  .cards{grid-template-columns:1fr 1fr;gap:8px}
+  .cards a{padding:12px}
+  .cards b{font-size:1.9rem;margin-bottom:8px}
+  .cards span{font-size:1.05rem;overflow-wrap:normal}
+  .cards li:first-child{grid-column:1/-1}
+  section{padding:20px 14px;border-radius:18px}
+  main ul,main ol{padding-left:1.05em}
+  .zoom{width:100%;padding:5px}
+  .zoom img{width:100%;max-height:none;object-fit:contain}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{.bar,nav,.hero,.top{display:none}.layout{display:block}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="bar" id="barra">
+  <a class="brand" href="#top" aria-label="Ir al inicio"><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff" aria-hidden="true"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z"/></svg></a>
+  <div class="search" role="search">
+    <input type="search" id="q" placeholder="Buscar…" aria-label="Buscar en el resumen" enterkeyhint="search" autocomplete="off">
+    <output id="count" for="q" aria-label="Resultados"></output>
+  </div>
+  <button type="button" class="menu" aria-expanded="false" aria-controls="indice" aria-label="Abrir índice"><i></i><i></i><i></i></button>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+<div id="top"></div>
+
+<div class="hero">
+  <div class="banner">
+    <div>
+      <h1>Teoría y práctica del entrenamiento</h1>
+      <p>Carga, periodización, fuerza, resistencia, velocidad y flexibilidad. Todo el resumen, clase por clase.</p>
+      <a class="cta" href="#principios">Empezar a leer</a>
+    </div>
+  </div>
+  <ol class="cards" aria-label="Clases"><li><a href="#principios"><b aria-hidden="true">★</b><small>Clases iniciales</small><span>Principios y carga</span></a></li><li><a href="#clase-3"><b aria-hidden="true">03</b><small>Clase 3</small><span>Periodización</span></a></li><li><a href="#clase-4"><b aria-hidden="true">04</b><small>Clase 4</small><span>Ordenamiento y sistemas</span></a></li><li><a href="#clase-5"><b aria-hidden="true">05</b><small>Clase 5</small><span>Fuerza muscular</span></a></li><li><a href="#clase-6"><b aria-hidden="true">06</b><small>Clase 6</small><span>Fuerza, velocidad y pliometría</span></a></li><li><a href="#clase-7"><b aria-hidden="true">07</b><small>Clase 7</small><span>Resistencia aeróbica</span></a></li><li><a href="#clase-8"><b aria-hidden="true">08</b><small>Clase 8</small><span>Métodos</span></a></li><li><a href="#clase-9"><b aria-hidden="true">09</b><small>Clase 9</small><span>Entrenamiento de la resistencia</span></a></li><li><a href="#clase-10"><b aria-hidden="true">10</b><small>Clase 10</small><span>Entrenamiento concurrente</span></a></li><li><a href="#clase-11"><b aria-hidden="true">11</b><small>Clase 11</small><span>Velocidad</span></a></li><li><a href="#clase-12"><b aria-hidden="true">12</b><small>Clase 12</small><span>Flexibilidad</span></a></li></ol>
+</div>
+
+<div class="layout">
+<nav id="indice" aria-label="Índice de clases"><ol><li><a href="#principios"><b aria-hidden="true">★</b><span><small>Clases iniciales</small>Principios y carga</span></a></li><li><a href="#clase-3"><b aria-hidden="true">03</b><span><small>Clase 3</small>Periodización</span></a></li><li><a href="#clase-4"><b aria-hidden="true">04</b><span><small>Clase 4</small>Ordenamiento y sistemas</span></a></li><li><a href="#clase-5"><b aria-hidden="true">05</b><span><small>Clase 5</small>Fuerza muscular</span></a></li><li><a href="#clase-6"><b aria-hidden="true">06</b><span><small>Clase 6</small>Fuerza, velocidad y pliometría</span></a></li><li><a href="#clase-7"><b aria-hidden="true">07</b><span><small>Clase 7</small>Resistencia aeróbica</span></a></li><li><a href="#clase-8"><b aria-hidden="true">08</b><span><small>Clase 8</small>Métodos</span></a></li><li><a href="#clase-9"><b aria-hidden="true">09</b><span><small>Clase 9</small>Entrenamiento de la resistencia</span></a></li><li><a href="#clase-10"><b aria-hidden="true">10</b><span><small>Clase 10</small>Entrenamiento concurrente</span></a></li><li><a href="#clase-11"><b aria-hidden="true">11</b><span><small>Clase 11</small>Velocidad</span></a></li><li><a href="#clase-12"><b aria-hidden="true">12</b><span><small>Clase 12</small>Flexibilidad</span></a></li></ol></nav>
+<main id="contenido">
+
+<section id="principios" aria-labelledby="principios-t">
+<header><p class="label">Clases iniciales</p><h2 id="principios-t">Principios y carga</h2></header>
+<h3>Principios de entrenamiento:</h3>
+<ul><li>Estímulo eficaz de la carga.
+</li><li>Relación óptima carga y recuperación.
+</li><li>Repetición y continuidad.
+</li><li>Adaptación al sexo.
+</li></ul>
+<h3>Carga:</h3>
+<h4>Elementos que la forman:</h4>
+<ul><li>Naturaleza.
+<ul><li>General
+</li><li>Específica
+</li></ul>
+</li><li>Orientación
+<ul><li>Cualidad que vas a trabajar
+<ul><li>Sistema metabólico
+</li><li>Técnico
+</li><li>Táctico
+</li></ul>
+</li></ul>
+</li><li>Organización
+<ul><li>Distribución de la carga.
+<ul><li>Concentrar y asociarlas a una capacidad física
+</li><li>Vas a trabajar distintas cualidades físicas a través del tiempo
+</li><li>Conexión entre las cargas.
+</li></ul>
+</li></ul>
+</li><li>Magnitud
+<ul><li>Todo lo cuantitativo.
+</li></ul></li></ul>
+<h3>Magnitud de la carga. Aspectos cuantitativos.</h3>
+<ul><li>Frecuencia: Número de sesiones por microciclo. (Este caso semana).
+<ul><li>1:6
+</li><li>2:5
+</li><li>3:4
+</li><li>4:3
+</li><li>5:2
+</li><li>6:1
+</li></ul></li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Frecuencia: número de sesiones de entrenamiento, gráfico de barras con anotaciones"><img src="img/image1.png" width="209" height="201" alt="Frecuencia: número de sesiones de entrenamiento, gráfico de barras con anotaciones" loading="lazy"></button></figure><figure><button type="button" class="zoom" aria-label="Ampliar: Distribución semanal de cargas, gráfico con 4 sesiones"><img src="img/image2.png" width="465" height="406" alt="Distribución semanal de cargas, gráfico con 4 sesiones" loading="lazy"></button></figure><figure><button type="button" class="zoom" aria-label="Ampliar: Distribución semanal de cargas, gráfico con 6 sesiones"><img src="img/image3.png" width="575" height="402" alt="Distribución semanal de cargas, gráfico con 6 sesiones" loading="lazy"></button></figure>
+<ul><li>Intensidad (% de la capacidad máxima de rendimiento del individuo)
+<ul><li>Objetivas:
+<ul><li>Fuerza %:
+<ul><li>RM (repetición máxima)
+</li><li>Potencia máxima.
+</li></ul>
+</li><li>Aeróbicos %:
+<ul><li>FCmáx
+</li><li>VAM
+</li><li>VO2máx
+</li><li>Potencia máxima (en ciclismo por ejemplo)
+</li></ul>
+</li><li>Velocidad %:
+<ul><li>% vmáx - m/s
+</li></ul>
+</li><li>Flexibilidad:
+<ul><li>Ángulo articular.
+</li></ul>
+</li></ul>
+</li><li>Subjetivas
+<ul><li>Escala de percepción subjetiva del esfuerzo de Borg.
+</li></ul>
+</li></ul>
+</li><li>Volumen: Cantidad de trabajo realizado por sesión y microciclo.
+<ul><li>En fuerza: el tonelaje. O Repeticiones.
+</li><li>Aeróbico: distancia y tiempo.
+</li><li>Velocidad: Distancia.
+</li><li>Flexibilidad: Tiempo.
+</li></ul>
+</li><li>Densidad: Relación de tiempo de trabajo y de descanso.
+<ul><li>Ejemplo: 1:2 o 1:15. El primero es más denso
+</li></ul>
+</li><li>Duración: período de tiempo en el cual el estímulo se encuentra presente en el organismo.
+<ul><li>En trabajos aeróbicos suele coincidir con el volumen.
+</li></ul></li></ul>
+<h3>Aumento progresivo de la carga:</h3>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Orden de aumento de la carga en sujetos sedentarios y en sujetos entrenados"><img src="img/image4.png" width="675" height="575" alt="Orden de aumento de la carga en sujetos sedentarios y en sujetos entrenados" loading="lazy"></button></figure>
+</section>
+
+<section id="clase-3" aria-labelledby="clase-3-t">
+<header><p class="label">Clase 3</p><h2 id="clase-3-t">Periodización</h2></header>
+<h3>Periodización</h3>
+<ul><li>Planificación: organización de todos los elementos en relación al proceso de entrenamiento
+</li><li>Programación: Aplicación de los contenidos y objetivos
+</li><li>Periodización: División de la temporada en fases con objetivos determinados.
+</li></ul>
+<h3>Periodos de entrenamiento: son estadios sucesivos del proceso de entrenamiento, para cumplir un objetivo.</h3>
+<p>¿A quién entreno?</p>
+<p>¿En qué nivel está?</p>
+<p>¿Objetivos?</p>
+<p>¿Tiempo que tenemos?</p>
+<ul><li>Periodización deportiva
+<ul><li>Periodo preparatorio
+<ul><li>General: construcción de base
+</li><li>Específico: consolidación funcional
+</li></ul>
+</li><li>Periodo competitivo
+<ul><li>Precompetitivo: Reproducir modelos de competencia y trabajo técnico-táctico.
+</li><li>Competitivo: Mantener en forma y afinar forma deportiva para competir. Fundamental la recuperación.
+</li></ul>
+</li><li>Periodo transitivo: Regeneración activa de todas las funciones, especialmente del SNC. Duración máxima: 1 mes.
+</li></ul>
+</li><li>Periodización no deportiva:
+<ul><li>Periodo preparatorio.
+<ul><li>Técnico base: Perfeccionamiento técnico base.
+</li><li>General Adaptación anatómica: Consolidación estructural.
+</li></ul>
+</li><li>Periodo específico: consolidación funcional y posterior búsqueda del objetivo de entrenamiento.
+</li><li>Periodo transitivo.
+</li></ul></li></ul>
+<h3>Unidades de periodización:</h3>
+<ul><li>Macrociclo:
+</li><li>Mesociclo: 1 mes
+</li><li>Microciclo: entre 2 y 14 días
+<ul><li>Tipos:
+<ul><li>Introductorios: poco volumen e intensidad.
+</li><li>Carga: Carga media-alta.
+</li><li>Choque: Alta intensidad – alto volumen.
+</li><li>Activación: Cargas específicas del deporte.
+</li><li>Competencia: precede a competencias, es 100% específico.
+</li><li>Recuperación: Bajos niveles de carga y recuperación.
+</li></ul></li></ul></li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Tipos de microciclo"><img src="img/image5.png" width="564" height="427" alt="Tipos de microciclo" loading="lazy"></button></figure>
+<ul><li>Sesión: la sesión de entrenamiento: Estructura mínima.
+</li></ul>
+<h3>Ejercicios de entrenamiento.</h3>
+<p>Clasificación:</p>
+<ul><li>Por tipo:
+<ul><li>Dinámicos o de potencia: alta velocidad. Poliarticulares. SNC+S.E. Coordinación. NO DESACELERAN. Estás acelerando constantemente.
+<ul><li>Arranque
+</li><li>Envión
+</li><li>Derivados
+</li><li>Lanzamientos.
+</li><li>Saltos
+</li></ul>
+</li><li>Básicos: Mayor posibilidad de reclutamiento por sector corporal. Menor coordinación. SNC + S.E. Varía la velocidad.
+<ul><li>Sentadillas.
+</li><li>Press plano
+</li><li>Press militar
+</li><li>Dominadas
+</li><li>Peso muerto
+</li></ul>
+</li><li>Complementarios: Menor reclutamiento. Varía la velocidad. Menos coordinación.
+<ul><li>Poliarticulares.
+</li><li>Monoarticulares (aislación).
+</li></ul>
+</li></ul>
+</li><li>Funcionales:
+<ul><li>Dominantes de cadera
+</li><li>Dominantes de rodilla
+</li><li>Press horizontal
+</li><li>Tracción horizontal
+</li><li>Ejercicios para el torso (core)
+</li></ul>
+</li><li>Tracción y empuje
+<ul><li>Vertical
+</li><li>Horizontal
+</li></ul></li></ul>
+</section>
+
+<section id="clase-4" aria-labelledby="clase-4-t">
+<header><p class="label">Clase 4</p><h2 id="clase-4-t">Ordenamiento y sistemas</h2></header>
+<h3>Ordenamiento de ejercicios y sistemas de entrenamiento.</h3>
+<h3>Sesión:</h3>
+<ul><li>Entrada en calor: Conjunto de ejercicios a aumentar progresivamente la capacidad de rendimiento, determinada por cambios funcionales. Objetivo: Mejorar la prestación física del sujeto. Beneficios:
+<ul><li>General
+</li><li>Específica
+</li></ul></li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Beneficios de la entrada en calor"><img src="img/image6.png" width="721" height="369" alt="Beneficios de la entrada en calor" loading="lazy"></button></figure>
+<ul><li>Parte Principal
+</li><li>Vuelta a la calma
+</li></ul>
+<h3>Parte principal: Ordenamiento de los ejercicios.</h3>
+<ul><li>Series y Repeticiones:
+<ul><li>Ordenamiento horizontal.
+</li><li>Se completan todas las series de un mismo ejercicio y se pasa al siguiente.
+</li><li>Ejemplo:
+<ul><li>Sentadilla 6-6-8-8
+</li><li>Prensa 4x8
+</li><li>Sillón de cuádriceps 3x10
+</li></ul>
+</li></ul>
+</li><li>Circuitos
+<ul><li>Secuencia vertical
+</li><li>Hay alternancia de grupos musculares, se reduce la fatiga localizada.
+</li><li>Tienden a trabajar la resistencia muscular.
+</li><li>Mayor compromiso cardiorrespiratorio
+</li><li>Ideal para poco tiempo
+</li><li>Tipos:
+<ul><li>General:
+<ul><li>1 ejercicio por grupo muscular. No se debe repetir.
+</li><li>6 a 12 ejercicios.
+</li><li>Se puede alternar entre tracción y empuje, grandes y chicos, poli y monoarticular.
+</li><li>Compromiso Cardiorrespiratorio Muscular.
+</li></ul>
+</li><li>Alterno: alterna los ejercicios de grupos musculares asociados al objetivo particular
+<ul><li>6 a 12 ejercicios
+</li><li>Mejora la resistencia muscular localizada en un sector corporal sin descuidar el beneficio cardiorrespiratorio.
+</li></ul></li></ul></li></ul></li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Ejemplo de circuito alterno"><img src="img/image7.png" width="606" height="322" alt="Ejemplo de circuito alterno" loading="lazy"></button></figure>
+<ul><li>Circuito por bloques: Trabajo concurrente. Tiene circuitos musculación + aeróbicos.
+<ul><li>Bloque de musculación: 3 o 6 ejercicios (o 3 o 6, no 4). Los ejercicios tienen un orden.
+<ul><li>Primer ejercicio tiene que ser de miembros superiores
+</li><li>El segundo de zona media
+</li><li>El tercero de subidas al banco.
+</li></ul>
+</li><li>Bloque aeróbico: 3 – 5 minutos (continuo o interválico o intermitente)
+</li></ul></li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Ejemplo de circuito por bloques"><img src="img/image8.png" width="736" height="378" alt="Ejemplo de circuito por bloques" loading="lazy"></button></figure>
+<ul><li>Circuitos de alta densidad 2, 3 y hasta 4 ejercicios de diferentes grupos o sectores corporales que se realizan continuamente sin pausa. Se busca la mayor cantidad de series en un tiempo dado.
+</li><li>Busca que se mejore la cantidad de series realizadas en el mismo tiempo.
+</li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Ejemplo de circuito de alta densidad"><img src="img/image9.png" width="817" height="176" alt="Ejemplo de circuito de alta densidad" loading="lazy"></button></figure>
+<ul><li>Agrupamiento de series. Se basa en los principios de Weider. Son específicas para resistencia muscular localizada y en consecuencia hipertrofia.
+<ul><li>Superseries
+<ul><li>2 ejercicios mismo grupo/sector corporal, seguidos por una mínima micro pausa.
+</li><li>Incrementa la fuerza muscular localizada
+<ul><li>Pre fatiga: aperturas 10 + press pecho 8 (monoarticular y poliarticular)
+</li><li>Post fatiga: press pecho 8 + aperturas 12 (poliarticular y monoarticular)
+</li><li>Ángulos complementarios: tirones en polea 8 + remo bajo 8 (abarcar todo el ángulo de activación del músculo)
+</li></ul>
+</li></ul>
+</li><li>Triseries: tres ejercicios del mismo grupo con pausa de 10 a 20 segundos. Aplicado a sujetos avanzados
+</li><li>Series gigantes: más de 3 ejercicios del mismo sector con pausa de 30 a 60 segundos
+</li></ul></li></ul>
+<h3>Secuencia de ejercicios: Depende del objetivo.</h3>
+<ol><li>Mayor repercusión neuromuscular (potencia)
+</li><li>Ejercicios básicos
+</li><li>Ejercicios poliarticulares.
+</li></ol>
+<h3>Carga de sistemas de entrenamiento</h3>
+<ul><li>Estable
+<ul><li>No se modifica la magnitud de la carga.
+</li><li>Se usa para cualquier objetivo
+</li><li>Sirve para potenciar el beneficio.
+</li><li>Variantes:
+<ul><li>Carga estable en repeticiones
+</li><li>Carga estable en sobrecarga
+</li></ul></li></ul></li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Ejemplo de carga estable"><img src="img/image10.png" width="661" height="59" alt="Ejemplo de carga estable" loading="lazy"></button></figure>
+<ul><li>Piramidal: Solo para avanzados.
+<ul><li>La clásica, en repeticiones, sería 6 - 4 - 2 - 1
+</li><li>Sistema tradicional del entrenamiento de la fuerza
+</li><li>Sirve para incrementar el reclutamiento de unidades motoras
+</li><li>Estimula fuerza máxima
+</li><li>Debe haber pausas de recuperación completa.
+</li><li>Variantes:
+<ul><li>Invertida: 1-2-4-6
+</li><li>Combinada: 6-4-2-1-2-4-6
+</li><li>Truncada: 10-8-6 (para cualquier tipo de sujeto)
+</li></ul>
+</li></ul>
+</li><li>Escalonada:
+<ul><li>Mínimo 2 series.
+</li><li>Se aplica para focalizar el trabajo sobre una determinada zona de intensidad
+</li><li>Aplicable a cualquier sujeto y objetivo
+</li><li>Ej.: 2x70% - 2x75% - 2x80% (escalonado ascendente)
+</li><li>Escalonado descendente: 6-6-8-8
+</li></ul></li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Ejemplo: press pecho 6-6-4-4"><img src="img/image11.png" width="501" height="31" alt="Ejemplo: press pecho 6-6-4-4" loading="lazy"></button></figure>
+<ul><li>Ondulada
+<ul><li>Dependerá del objetivo del entrenamiento.
+</li></ul></li></ul>
+<p><mark>Teniendo en cuenta las repeticiones: de 1 a 6 es NEURO muscular. De 8 en adelante neuro MUSCULAR. Es predominante.</mark> Monoarticulares, nunca menos de 8 (la técnica no sale bien)</p>
+</section>
+
+<section id="clase-5" aria-labelledby="clase-5-t">
+<header><p class="label">Clase 5</p><h2 id="clase-5-t">Fuerza muscular</h2></header>
+<p>Capacidad NEURO-MUSCULAR para contrarrestar una resistencia interna o externa.</p>
+<ul><li>Sistema nervioso
+<ul><li>Coordinación:
+<ul><li>Intramuscular: Trabajo conjunto de las fibras musculares que se contraen para un movimiento efectivo.
+<ul><li>Reclutamiento de unidades motoras (lentas, rápidas y explosivas) y frecuencia
+</li></ul>
+</li><li>Intermuscular: Entre distintos músculos. Es importante la técnica
+</li></ul>
+</li></ul>
+</li><li>Tejido muscular
+<ul><li>Hipertrofia muscular
+</li></ul></li></ul>
+<h3>Variables para la prescripción del entrenamiento de la fuerza.</h3>
+<ol><li>Técnica:
+<ul><li>Economía de esfuerzo
+</li><li>Menor riesgo de lesión
+</li><li>Mejor aplicación de la fuerza
+</li><li>Dirección de movimiento.
+</li><li><mark>Evitar el fallo técnico</mark>
+</li></ul>
+</li><li>Variables de prescripción
+<ul><li>Según la planificación
+<ul><li>Microciclo
+</li></ul>
+</li><li>Según la manifestación de la fuerza
+<ul><li>Magnitud de la carga
+</li></ul>
+</li><li>Ordenamientos y sistemas
+<ul><li>Ejercicios y elementos de entrenamiento
+</li></ul>
+</li></ul>
+</li><li>Variables de control
+<ul><li>Carga externa:
+<ul><li>Repeticiones
+</li><li>Kilos
+</li><li>Saltos
+</li><li>Potencia
+</li></ul>
+</li><li>Carga interna
+<ul><li>Borg
+</li><li>FC
+</li><li>E.R
+</li></ul></li></ul></li></ol>
+<h3>Manifestaciones de la fuerza.</h3>
+<div class="combo"><ul><li>Velocidad</li><li>Máxima (Máximos kilos desplazados)</li></ul><span aria-hidden="true">→</span><b>Potencia</b></div>
+<p>La resistencia es una manifestación de fuerza combinada, resistencia a las tres manifestaciones recién nombradas (velocidad, máxima, potencia)</p>
+<p>Si trabajo – 30% fuerza máxima es para el aprendizaje técnico. (Componente de coordinación)</p>
+<p>30 a 60 % Fuerza resistencia con pesos bajos. Si la velocidad es máxima, es fuerza explosiva. (Tiene algo de componente de coordinación)</p>
+<p>60 a 80 % fuerza resistencia a pesos altos, es para hipertrofia. Si le aplico la mayor aceleración posible, se trabaja la fuerza Potencia (alta activación neuromuscular)</p>
+<p>80 a 100% fuerza máxima (alto contenido neuromuscular)</p>
+<p>*Para ejercicios básicos y complementarios</p>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Manifestaciones de la fuerza según el porcentaje de la fuerza máxima"><img src="img/image12.png" width="781" height="568" alt="Manifestaciones de la fuerza según el porcentaje de la fuerza máxima" loading="lazy"></button></figure>
+<p>En los ejercicios de potencia</p>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Porcentajes en los ejercicios de potencia"><img src="img/image13.png" width="734" height="518" alt="Porcentajes en los ejercicios de potencia" loading="lazy"></button></figure>
+</section>
+
+<section id="clase-6" aria-labelledby="clase-6-t">
+<header><p class="label">Clase 6</p><h2 id="clase-6-t">Fuerza, velocidad y pliometría</h2></header>
+<h3>Fuerza en relación a la velocidad.</h3>
+<h3>Fuerza en función del tiempo.</h3>
+<ul><li>&gt;300mseg Fuerza rápida (no máxima). Generalmente en deportes cíclicos
+</li><li>&lt; 300mseg Fuerza explosiva. Generalmente en deportes acíclicos
+</li></ul>
+<p>Utilizar ejercicios de salto o explosivos no dinámicos (por ejemplo saltos) con menos del 80% del RM para trabajar fuerza explosiva.</p>
+<h3>Pliometría.</h3>
+<p>Siempre requiere caer desde una altura.</p>
+<p>Clasificación de Ciclo de Estiramiento y Acortamiento (CEA)</p>
+<ul><li>&gt;250mseg larga duración.
+</li><li>&lt;250mseg corta duración
+</li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Fases del ciclo de estiramiento y acortamiento"><img src="img/image14.png" width="687" height="469" alt="Fases del ciclo de estiramiento y acortamiento" loading="lazy"></button></figure>
+<h4>¿Desde qué altura debe caer el atleta?</h4>
+<h4>Protocolo Drop Jump.</h4>
+<p>Arranco desde 20cm de altura hasta 1m.</p>
+<p>¿Desde qué altura tuvo la mejor relación vuelo/contacto? (fue más reactivo) =&gt; Valor Q</p>
+<p>Si lo hago saltar desde más bajo del valor Q trabajo más la velocidad, si lo hago saltar de más alto del valor Q incide más la fuerza.</p>
+<p>Se puede realizar en sujetos entrenados que puedan levantar 1.6 a 2 veces su peso corporal. También debe poder levantar 1.2 a 1.5 su peso en press de banca.</p>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Actividades de cada nivel de saltos"><img src="img/image15.png" width="622" height="465" alt="Actividades de cada nivel de saltos" loading="lazy"></button></figure>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Número de contactos por sesión según nivel e intensidad"><img src="img/image16.png" width="612" height="462" alt="Número de contactos por sesión según nivel e intensidad" loading="lazy"></button></figure>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Densidad y recuperación en pliometría"><img src="img/image17.png" width="228" height="370" alt="Densidad y recuperación en pliometría" loading="lazy"></button></figure>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Tipos de saltos y beneficios"><img src="img/image18.png" width="633" height="386" alt="Tipos de saltos y beneficios" loading="lazy"></button></figure>
+<ul><li>Lanzamientos
+<ul><li>Sobre la cabeza =&gt; Cadena recta anterior y complemento de miembros superiores. Concéntrica al principio del movimiento, excéntrica al final
+</li><li>De pecho =&gt; Músculos de empuje con cadena anterior recta y complementaria a miembros superiores y cadena de extensión de miembros inferiores.
+</li><li>Rotación de cadera =&gt; Cadenas cruzadas anterior y posterior.
+</li></ul></li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Utilización de la medicine ball"><img src="img/image19.png" width="582" height="465" alt="Utilización de la medicine ball" loading="lazy"></button></figure>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Directrices para la elección de balón medicinal"><img src="img/image20.png" width="883" height="291" alt="Directrices para la elección de balón medicinal" loading="lazy"></button></figure>
+<p>No hacer más de 25 repeticiones de ejercicios balísticos.</p>
+</section>
+
+<section id="clase-7" aria-labelledby="clase-7-t">
+<header><p class="label">Clase 7</p><h2 id="clase-7-t">Resistencia aeróbica</h2></header>
+<p>Resistencia aeróbica.</p>
+<p>Capacidad física y psíquica que posee un sujeto para mantener la máxima intensidad de un esfuerzo físico para un periodo de tiempo establecido.</p>
+<p><strong>Resistencia a la fatiga.</strong></p>
+<p>Hay adaptaciones</p>
+<ul><li>Centrales: relacionadas al sistema nervioso
+</li><li>Periféricas: asociadas al músculo y al sistema endócrino
+</li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Clasificación de la resistencia"><img src="img/image21.png" width="567" height="424" alt="Clasificación de la resistencia" loading="lazy"></button></figure>
+<h3>Prescripción del ejercicio.</h3>
+<ul><li>Modalidad
+<ul><li>Marcha: bajo impacto (no hay fase de vuelo)
+</li><li>Trote o carrera: El impacto es mayor
+<ul><li>En cinta: &gt; amortiguación. Poner 1% de pendiente para equiparar. Siempre y cuando la velocidad sea &lt; 15km/h
+</li></ul>
+</li><li>Bicicleta: sin impacto. Menor intensidad. Menor gasto energético. Hay que aumentar el volumen. Mucha menor incidencia de contracciones excéntricas.
+</li><li>Spinning: Alterna alta y baja intensidad. Más compromiso cardiovascular. No recomendado a diabéticos, hipertensos, obesos.
+</li><li>Natación: Sin impacto. Posición recostada. La ventilación es voluntaria y tiene mayor compromiso técnico.
+</li><li>Step: Bajo o sin impacto. Más compromiso muscular dependiendo de la altura del step.
+</li><li>Elíptico: Bajo impacto. Protección articular. Cuidado con la gente de escoliosis por la torsión del tronco. Ojo con el rango de recorrido del elíptico. (&gt; mejor)
+</li><li>Remo: Compromiso del tronco y miembros superiores. No tiene impacto.
+</li><li>Rollers: Bajo impacto. Alto contenido propioceptivo en miembros inferiores. Alta estimulación sobre balance y equilibrio.
+</li><li>Clases colectivas aeróbicas: No individualiza el trabajo físico. Objetivo recreativo. Puede alcanzar buen compromiso cardiorrespiratorio. Buena gama de clases.
+</li><li>Salto a la soga: Alto impacto. Coordinación.
+</li></ul></li></ul>
+<h4>¿Cuál selecciono?</h4>
+<ul><li>Gusto.
+</li><li>Disponibilidad
+</li><li>Técnica
+</li><li>Objetivos
+</li><li>Compatibilidad
+</li></ul>
+<h3>CARGA</h3>
+<ul><li>Intensidad
+<ul><li>%FCM
+</li><li>%VO2Max
+</li><li>%Vmax
+</li></ul></li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Áreas o zonas de entrenamiento según distintos autores"><img src="img/image22.png" width="584" height="427" alt="Áreas o zonas de entrenamiento según distintos autores" loading="lazy"></button></figure>
+<p>Escala de Borg</p>
+<p>FC</p>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Zonas de ejercicio según latidos por minuto y edad"><img src="img/image23.png" width="595" height="411" alt="Zonas de ejercicio según latidos por minuto y edad" loading="lazy"></button></figure>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Tabla de zonas: FCmax, VO2max, esfuerzo, duración y beneficios"><img src="img/image24.png" width="596" height="267" alt="Tabla de zonas: FCmax, VO2max, esfuerzo, duración y beneficios" loading="lazy"></button></figure>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Zonas y sub-zonas"><img src="img/image25.png" width="592" height="435" alt="Zonas y sub-zonas" loading="lazy"></button></figure>
+<ul><li>Capacidad: Posibilidad de brindar energía (se entrena primero)
+</li><li>Potencia: posibilidad de brindar energía por unidad de tiempo (Menos tiempo más pausa)
+<ul><li>Volumen
+<ul><li>Distancia
+</li><li>Tiempo
+</li></ul>
+</li><li>Duración
+</li><li>Densidad
+<ul><li>Relación entre tiempos de trabajo y de pausa.
+</li></ul>
+</li><li>Frecuencia
+<ul><li>Estímulos semanales
+</li></ul>
+</li></ul>
+</li><li>Métodos
+</li></ul>
+</section>
+
+<section id="clase-8" aria-labelledby="clase-8-t">
+<header><p class="label">Clase 8</p><h2 id="clase-8-t">Métodos</h2></header>
+<h3>Métodos</h3>
+<h3>El VO2:</h3>
+<ul><li>Determinante en pruebas cortas
+</li><li>Limitante en pruebas largas
+</li></ul>
+<h3>Métodos:</h3>
+<ul><li>Continuos
+<ul><li>Sin pausa
+</li><li>Trabajo o vel. uniforme o variada
+</li><li>Menor intensidad
+</li><li>Trabajo técnico.
+</li></ul>
+</li><li>Fraccionados
+<ul><li>Trabajo con pausas
+</li><li>Se organiza en series y repeticiones.
+</li><li>Intensidades mayores a los métodos continuos.
+</li></ul></li></ul>
+<h3>Continuos</h3>
+<ul><li>Uniforme
+<ul><li>Baja velocidad: método extensivo. Debajo del Umbral de Lactato.
+<ul><li>Economía de carrera
+</li><li>Usa ácidos grasos
+</li><li>Amplía la <strong>capacidad</strong> de los sistemas energéticos.
+</li><li>Economización cardiovascular
+</li></ul>
+</li><li>Más velocidad: método intensivo. Zona de VO2
+<ul><li>Trabajo de <strong>potencia</strong> aeróbica
+</li><li>Se recupera entre 48 y 72 hs.
+</li><li>Glucolítico e incremento en las reservas
+</li><li>Usa menos ácidos grasos.
+</li><li>Incrementa transportadores de lactato.
+</li><li>Objetivo: desplazar el UL
+</li></ul></li></ul></li></ul>
+<p><mark>Primero se trabaja </mark><strong><mark>capacidad </mark></strong><mark> después</mark><strong><mark> potencia.</mark></strong></p>
+<ul><li>Variable
+</li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Método continuo variable"><img src="img/image26.png" width="623" height="467" alt="Método continuo variable" loading="lazy"></button></figure>
+<p>La duración depende de qué predomine, si predominan las intensidades altas, durará menos.</p>
+<h4>Cargas:</h4>
+<p>* Uniforme: alto volumen sin interrupción.</p>
+<p>-Extensivo: 30 min a 2 hs. Cap. Aeróbica</p>
+<p>-Intensivo: 30 min a 60 min. Potencia Aeróbica.</p>
+<p>* Variable: mezcla programada de ambos.</p>
+<p>* Fartlek</p>
+<p>Cambios de velocidad sin estar predeterminado por el entrenador.</p>
+<p>Recordar la individualización y el control de la carga</p>
+<ol><li>Técnica
+</li><li>Programación
+</li><li>Variables de control
+</li><li>FCMax, FCM teórica, FC Reserva. Excel de FC
+</li><li>Utilización de la VAM
+<ul><li>Planilla de pasadas
+</li></ul></li></ol>
+<h3>Método fraccionado.</h3>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Método fraccionado"><img src="img/image27.png" width="628" height="474" alt="Método fraccionado" loading="lazy"></button></figure>
+<p>Puede ser <strong>intermitente</strong> o <strong>intervalado.</strong></p>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Diferencias entre intermitente e intervalado"><img src="img/image28.png" width="618" height="467" alt="Diferencias entre intermitente e intervalado" loading="lazy"></button></figure>
+<h4>Interválicos:</h4>
+<ul><li>Extensivos
+</li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Detalle de la carga de cada método"><img src="img/image29.png" width="623" height="456" alt="Detalle de la carga de cada método" loading="lazy"></button></figure>
+</section>
+
+<section id="clase-9" aria-labelledby="clase-9-t">
+<header><p class="label">Clase 9</p><h2 id="clase-9-t">Entrenamiento de la resistencia</h2></header>
+<p>Entrenamiento de la resistencia.</p>
+<p>Zonas lácticas y alácticas</p>
+<p>Para mover el umbral de lactato lo puedo hacer desde el empuje armando una base (capacidad) o desde la tracción (potencia)</p>
+<ul><li>Interválico intensivo corto.
+<ul><li>Zona láctica. Volumen total de trabajo entre 1000 y 1300 m.
+</li><li>Entre 30-45” trabajando la <strong>potencia</strong>
+</li><li>Utilizar marca de 200, 300 o 400 m
+</li><li>Pausas completas. Trabajos entre 15 y 60”. Pausa de al menos 10 min. Es cuestión de probar.
+</li><li>Mucha fatiga.
+</li></ul>
+</li><li>Intermitente
+<ul><li>Intensidad: 100-120% vVO2máx
+</li><li>De 5” a 60”. Lo común es entre 5” – 30”
+</li><li>Pausas pasivas de 5-60”
+</li><li>Densidad: 1:1 a 1:3
+</li><li>Tiempo de serie de 6 a 10 min.
+</li><li>Entre 3 y 4 series
+</li><li>La sesión debe durar 30 min mínimo.
+</li><li>A tener en cuenta
+<ul><li>Aumento la pausa reduzco el VO2 y viceversa
+</li><li>En algún momento, si aumento el tiempo de trabajo y la pausa queda igual, el esfuerzo será mayor (en algún momento predominará el consumo de energía anaeróbico lactácido)
+</li><li>Siempre dar entre un 5 y 10% de distancia dentro de lo que tiene que entrar el sujeto. Ejemplo: tiene que correr 50m, entonces lo que hago es poner a los 47 un cono, a los 50 otro, y el sujeto debe entrar dentro del tiempo que yo le asigno, en ese espacio de los conos, si no llega es porque la fatiga es muy alta y se necesita una pausa.
+</li></ul>
+</li></ul>
+</li><li>RSA: habilidad para repetir sprints
+<ul><li>&lt;10 segundos
+</li><li>De 20 a 40 metros
+</li><li>Entre 6 y 7 repeticiones
+</li><li>Micro pausas: 20 a 30”
+</li><li>Macro pausas: 4 a 5’
+</li><li>Pausa activa muy suave
+</li></ul>
+</li><li>SIT
+<ul><li>Máxima intensidad
+</li><li>20” a 30”
+</li><li>Repeticiones de 6 a 7
+</li><li>Pausas de 6-7 min
+</li></ul>
+</li><li>Juegos reducidos
+<ul><li>Respeta las demandas neuromusculares del deporte.
+</li><li>Mantenimiento específico del VO2
+</li></ul></li></ul>
+</section>
+
+<section id="clase-10" aria-labelledby="clase-10-t">
+<header><p class="label">Clase 10</p><h2 id="clase-10-t">Entrenamiento concurrente</h2></header>
+<p>Entrenamiento concurrente: combinación de fuerza y resistencia aeróbica en la misma sesión.</p>
+<p>Se puede hacer en serie o en circuitos.</p>
+<p>Si se hace doble turno, deben estar separadas entre 6 y 24 hs.</p>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Adaptaciones y efecto de interferencia del entrenamiento concurrente"><img src="img/image30.png" width="847" height="434" alt="Adaptaciones y efecto de interferencia del entrenamiento concurrente" loading="lazy"></button></figure>
+<p>Las adaptaciones variarán según la carga, las características fenotípicas del sujeto y la nutrición.</p>
+<p>Interferencia: es el detrimento de la mejora de la fuerza o el detrimento de la capacidad aeróbica.</p>
+<p>Se recomienda no trabajar siempre en la misma zona de mejora, por ejemplo, no trabajar a &gt; de 10 repeticiones en la parte de fuerza y a su vez, trabajar del 95-100% del VO2, cuando se realiza entrenamiento concurrente.</p>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Adaptaciones centrales y periféricas en entrenamiento concurrente"><img src="img/image31.png" width="574" height="402" alt="Adaptaciones centrales y periféricas en entrenamiento concurrente" loading="lazy"></button></figure>
+<p>Evitar flechas gruesas, las flechas finas se pueden combinar.</p>
+<p>El HIIT “minimiza” los efectos negativos del entrenamiento concurrente</p>
+<p>En qué orden: Si el sujeto no está entrenado, no hay diferencia. En sujetos entrenados conviene primero hacer la fuerza y luego la resistencia.</p>
+</section>
+
+<section id="clase-11" aria-labelledby="clase-11-t">
+<header><p class="label">Clase 11</p><h2 id="clase-11-t">Velocidad</h2></header>
+<p>Entrenamiento de la velocidad.</p>
+<p>Capacidad psico-cognitiva, coordinativa y condicional de realizar acciones motoras en el menor tiempo posible.</p>
+<p>La coordinación intermuscular dará la calidad <strong>técnica</strong>. (La coordinación de agonistas con antagonistas)</p>
+<p>Regulación del tono muscular.</p>
+<h3>Factores que determinan el rendimiento en velocidad.</h3>
+<ul><li>Velocidad de reacción
+<ul><li>Tipo de estímulo.
+</li></ul>
+</li><li>Velocidad gestual
+<ul><li>Aplicación de la fuerza explosiva
+</li></ul>
+</li><li>Frecuencia gestual
+<ul><li>Activación e inhibición Agonista-antagonista
+</li></ul></li></ul>
+<p>Se trabajan ejercicios de fuerza máxima, esto para arrastrar la curva de fuerza explosiva.</p>
+<h3>Tiempo de reacción: lapso de tiempo entre la presencia del estímulo y la respuesta.</h3>
+<ul><li>Simple: se puede mejorar del 10%-20%
+<ul><li>1 estímulo conocido
+</li><li>1 respuesta preestablecida.
+</li></ul>
+</li><li>Complejo: Toma de decisiones en deportes de situación. Se puede mejorar del 20%-40%
+<ul><li>Múltiples estímulos
+</li><li>Múltiples respuestas.
+</li></ul></li></ul>
+<h3>Fases de velocidad.</h3>
+<p>Estímulo-Receptor. Oído - vista - tacto</p>
+<p>Vía aferente.</p>
+<p>Percepción y elaboración de la respuesta. (Lo que más se puede mejorar)</p>
+<p>Anticipación, motivación, concentración, inhibición.</p>
+<p>Vía eferente</p>
+<p>Ejecución. Tiempo de latencia.</p>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Propuestas de trabajo para el tiempo de reacción"><img src="img/image32.png" width="699" height="512" alt="Propuestas de trabajo para el tiempo de reacción" loading="lazy"></button></figure>
+<h3>Velocidad de desplazamiento</h3>
+<ul><li>Velocidad de aceleración: alcanzar la vel. máx.
+<ul><li>Componente técnico y de fuerza. Distancia de 5-10 metros. Fuerza explosiva
+</li><li>Trabajo hasta 10 metros. Distintos tipos de partida (arrodillado, en desequilibrio, con coordinación) y pique. Banda de resistencia. Trineos (-10% masa corporal). Cargas en ascenso (carga concéntrica) y descenso (carga excéntrica). <mark>No debe perder más de un 10% de la vel. en relación a cuando no utilizamos elementos</mark>
+</li><li>Duración: &lt;10”. Dist. 10 a 40 m. Rep.: 2-4 series de 3-4 rep. Micropausa 1 min c/10 m. Macro pausa: +10 min
+</li></ul>
+</li><li>Velocidad máx.
+<ul><li>Paracaídas. (el problema es que se mueve para todos lados) Chalecos
+</li></ul></li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Ejemplo de series de velocidad máxima"><img src="img/image33.png" width="674" height="52" alt="Ejemplo de series de velocidad máxima" loading="lazy"></button></figure>
+<ul><li>Dur. &lt;10” Dist. 50 a 70 m. Rep.: 2-3 series de 3-4 rep. Microp: 1 min c/10 m. Macropausa: 4-5’
+</li></ul>
+<ul><li>Resistencia a la velocidad.
+</li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Parámetros de resistencia a la velocidad"><img src="img/image34.png" width="700" height="524" alt="Parámetros de resistencia a la velocidad" loading="lazy"></button></figure>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Distancias, intensidad y pausas preferentes"><img src="img/image35.png" width="613" height="220" alt="Distancias, intensidad y pausas preferentes" loading="lazy"></button></figure>
+</section>
+
+<section id="clase-12" aria-labelledby="clase-12-t">
+<header><p class="label">Clase 12</p><h2 id="clase-12-t">Flexibilidad</h2></header>
+<p>Flexibilidad: capacidad de un individuo para realizar el mayor recorrido de las articulaciones condicionada por la elasticidad muscular, la movilidad articular, el tejido conectivo y el sistema nervioso.</p>
+<ul><li>El acortamiento muscular altera la posición del cuerpo.
+</li><li>Altera la información propioceptiva alterando el equilibrio
+</li><li>Deteriora los gestos deportivos.
+</li><li>Frenan los movimientos.
+</li><li>La flexibilidad favorece la recuperación muscular.
+</li></ul>
+<h3>Flexibilidad:</h3>
+<ul><li>Movilidad de la articulación
+<ul><li>Superficie articular
+</li><li>Cápsula articular
+</li><li>Ligamentos
+</li></ul>
+</li><li>Elongación muscular
+<ul><li>Órgano
+<ul><li>Tejidos
+<ul><li>Conectivo
+</li><li>Muscular
+</li></ul></li></ul></li></ul></li></ul>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Esquema de flexibilidad: movilidad articular y elongación muscular"><img src="img/image36.png" width="690" height="460" alt="Esquema de flexibilidad: movilidad articular y elongación muscular" loading="lazy"></button></figure>
+<p>Al estirar un músculo, el mismo responde, por reflejo miotático, a resistir este estiramiento.</p>
+<p>Hay una longitud de reposo, al estirar, el tono muscular aumenta como resistencia. Esta respuesta puede ser inhibida provocando el descenso del tono.</p>
+<p>Hay resistencia desde dos frentes:</p>
+<p>Tejido muscular (de 6 a 10 seg se estira)</p>
+<p>Tejido conectivo (a este hay que darle más tiempo)</p>
+<p>Estiramiento lento y suave, así rinde más</p>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Estiramiento, tono muscular y longitud muscular"><img src="img/image37.png" width="706" height="372" alt="Estiramiento, tono muscular y longitud muscular" loading="lazy"></button></figure>
+<p>Evitar el entrenamiento en estado de fatiga, debido a la alteración de los propiorreceptores y la respuesta más veloz del Huso Neuro muscular y el retraso del Órgano tendinoso de Golgi.</p>
+<h3>Métodos de entrenamiento de la flexibilidad.</h3>
+<p>Pasivos: se aplica una fuerza externa (soga, polea, compañero)</p>
+<p>Estático: Estiro y me quedo ahí.</p>
+<p>Dinámico: Estiro y sigo moviéndome.</p>
+<p>Activo: hay que generar contracciones para favorecer el estiramiento.</p>
+<p>Estático: Estiro y me quedo ahí.</p>
+<p>Dinámico: Estiro y sigo moviéndome.</p>
+<p>Combinar:</p>
+<p>PNF (facilitación neuro muscular propioceptiva)</p>
+<p>Uno conocido, técnica contracción relajación. Puesta en tensión.</p>
+<p>Facilitación.</p>
+<p><strong>Inhibición</strong>.</p>
+<p><strong> </strong></p>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Técnica contracción - relajación"><img src="img/image38.png" width="613" height="53" alt="Técnica contracción - relajación" loading="lazy"></button></figure>
+<p>Pasivo activo</p>
+<p>Activo asistido</p>
+<h3>Cosas a tener en cuenta:</h3>
+<ul><li>No bloquear la ventilación. (El diafragma no se relaja, los músculos no se relajan)
+</li><li>Buscar un ambiente agradable y libre de ruidos molestos.
+</li><li>Tener en cuenta las compensaciones. (Agonista antagonista)
+</li><li>Tener una vista global
+</li><li>Tiempos
+<ul><li>Depende de la persona:
+<ul><li>Adolescentes 10”
+</li><li>Adultos 30”
+</li><li>Adultos mayores 60”
+</li></ul></li></ul></li></ul>
+<p>El músculo evita el estiramiento en rotación, compensa así. Hay que evitar esa rotación.</p>
+<p>Métodos pasivos se usan en la vuelta a la calma.</p>
+<p>Métodos balísticos en la entrada en calor, no deben durar más de 6”</p>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Músculos tónicos y fásicos (Janda, 1983)"><img src="img/image39.png" width="714" height="532" alt="Músculos tónicos y fásicos (Janda, 1983)" loading="lazy"></button></figure>
+<h3>Cargas</h3>
+<figure><button type="button" class="zoom" aria-label="Ampliar: Cargas del entrenamiento de la flexibilidad"><img src="img/image40.png" width="688" height="295" alt="Cargas del entrenamiento de la flexibilidad" loading="lazy"></button></figure>
+</section>
+
+<p id="none" hidden>No hay resultados para esa búsqueda.</p>
+</main>
+</div>
+
+<footer><span>Teoría y práctica del entrenamiento</span></footer>
+
+<a class="top" href="#top" aria-label="Volver arriba" hidden>↑</a>
+
+<dialog id="viewer" aria-label="Imagen ampliada">
+  <div class="tools"><button type="button" id="scale">Agrandar</button><button type="button" id="close">Cerrar ✕</button></div>
+  <div class="pane"><img alt=""></div>
+</dialog>
+
+<script>
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const nav = $('#indice'), menu = $('.menu'), sections = $$('main section'), links = $$('nav a'), top = $('.top');
+
+  const setMenu = open => {
+    nav.classList.toggle('open', open);
+    document.body.classList.toggle('locked', open);
+    menu.setAttribute('aria-expanded', open);
+    menu.setAttribute('aria-label', open ? 'Cerrar índice' : 'Abrir índice');
+  };
+  menu.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+  matchMedia('(min-width: 901px)').addEventListener('change', () => setMenu(false));
+
+  const onScroll = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    $('.progress').style.width = (max ? scrollY / max * 100 : 0) + '%';
+    top.hidden = scrollY < 600;
+    const current = sections.filter(s => !s.hidden && s.getBoundingClientRect().top < innerHeight * .35).pop();
+    links.forEach(a => a.toggleAttribute('aria-current', !!current && a.hash === '#' + current.id));
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Search: ignores accents and case, hides classes without matches and highlights the rest
+  const input = $('#q');
+  const fold = s => [...s].map(c => c.normalize('NFD')[0].toLowerCase()[0]).join('');
+  const search = () => {
+    const q = fold(input.value.trim()), active = q.length > 1, ranges = [];
+    let visible = 0;
+    setMenu(false);
+    sections.forEach(section => {
+      let hits = 0;
+      if (active) {
+        const walker = document.createTreeWalker(section, NodeFilter.SHOW_TEXT);
+        for (let node; (node = walker.nextNode());) {
+          const text = fold(node.data);
+          for (let i = text.indexOf(q); i > -1; i = text.indexOf(q, i + q.length)) {
+            const r = new Range(); r.setStart(node, i); r.setEnd(node, i + q.length);
+            ranges.push(r); hits++;
+          }
+        }
+      }
+      section.hidden = active && !hits;
+      if (!section.hidden) visible++;
+    });
+    if (window.Highlight && CSS.highlights) CSS.highlights.set('busqueda', new Highlight(...ranges));
+    $('#count').textContent = active ? ranges.length : '';
+    $('#none').hidden = visible > 0;
+    $('.hero').hidden = active;
+    if (active) scrollTo({ top: 0, behavior: 'instant' });
+    onScroll();
+  };
+  input.addEventListener('input', search);
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
+  // choosing a class while a search is active clears the search first
+  $$('nav a').forEach(a => a.addEventListener('click', () => { if (input.value) { input.value = ''; search(); } }));
+
+  const viewer = $('#viewer'), pane = viewer.querySelector('.pane'), big = pane.querySelector('img'), scale = $('#scale');
+  const setScale = on => { pane.classList.toggle('big', on); scale.textContent = on ? 'Ajustar' : 'Agrandar'; };
+  $$('.zoom').forEach(b => b.addEventListener('click', () => {
+    const img = b.querySelector('img'); big.src = img.src; big.alt = img.alt;
+    setScale(false); viewer.showModal(); document.body.classList.add('locked'); pane.scrollTo(0, 0);
+  }));
+  const toggle = () => setScale(!pane.classList.contains('big'));
+  big.addEventListener('click', toggle);
+  scale.addEventListener('click', toggle);
+  $('#close').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('close', () => document.body.classList.remove('locked'));
+})();
+</script>
+</body>
+</html>
